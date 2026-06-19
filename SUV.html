@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVOCARS - Camionetas SUV</title>
+    <style>
+        :root {
+            --negro: #0a0a0f;
+            --rojo: #e94560;
+            --azul-oscuro: #1a1a2e;
+            --azul-medio: #16213e;
+            --premium-oro: #ffd700;
+            --premium-oro-oscuro: #b8a000;
+            --premium-bronce: #cd7f32;
+            --texto: #f4f6f9;
+            --gris: #a0a0b0;
+            --blanco: #ffffff;
+            --borde: rgba(255,215,0,0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--negro); color: var(--texto); overflow-x: hidden; }
+
+        header {
+            background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(233,69,96,0.3);
+        }
+        .logo-contenedor { display: flex; align-items: center; gap: 1.2rem; }
+        .logo-img { height: 55px; width: auto; object-fit: contain; background: rgba(255,255,255,0.08); padding: 0.4rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+        header h1 { font-family: 'Rajdhani', sans-serif; font-size: 2rem; font-weight: 700; color: var(--rojo); letter-spacing: 4px; }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav ul li a { color: var(--texto); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.3s; position: relative; }
+        nav ul li a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--premium-oro); transition: width 0.3s; }
+        nav ul li a:hover::after, nav ul li a.activo::after { width: 100%; }
+        nav ul li a:hover, nav ul li a.activo { color: var(--premium-oro); }
+
+        .hero-categoria {
+            position: relative; min-height: 380px; display: flex;
+            align-items: center; justify-content: center; text-align: center; overflow: hidden;
+            background: linear-gradient(135deg, #0f0a00 0%, #1a1000 50%, #100800 100%);
+        }
+        .hero-categoria::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255,215,0,0.1) 0%, transparent 70%);
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(255,215,0,0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,215,0,0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .hero-contenido { position: relative; z-index: 2; padding: 60px 20px; }
+        .badge-categoria {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--premium-oro-oscuro), var(--premium-oro));
+            color: var(--negro); padding: 6px 20px; border-radius: 50px;
+            font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 20px;
+        }
+        .hero-contenido h2 { font-family: 'Rajdhani', sans-serif; font-size: 3.5rem; font-weight: 700; color: var(--blanco); letter-spacing: 2px; margin-bottom: 15px; text-shadow: 0 0 40px rgba(255,215,0,0.3); }
+        .hero-contenido p { font-size: 1.1rem; color: var(--gris); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+        .catalogo-seccion { padding: 80px 5%; background: linear-gradient(180deg, #080812 0%, #0a0a14 100%); }
+        .titulo-catalogo { font-family: 'Rajdhani', sans-serif; font-size: 2.2rem; text-align: center; margin-bottom: 60px; color: var(--blanco); letter-spacing: 2px; }
+        .titulo-catalogo span { color: var(--premium-oro); }
+        .hint-texto { text-align: center; color: var(--gris); font-size: 0.9rem; margin-bottom: 40px; font-style: italic; }
+        .hint-texto span { color: var(--premium-oro); }
+
+        .grid-autos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+
+        .tarjeta-auto {
+            background: rgba(255,255,255,0.04); border: 1px solid var(--borde);
+            border-radius: 16px; overflow: hidden; position: relative;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); cursor: pointer;
+        }
+        .tarjeta-auto:hover { transform: translateY(-10px); border-color: var(--premium-oro); box-shadow: 0 20px 60px rgba(255,215,0,0.15); }
+
+        .imagen-contenedor { position: relative; height: 220px; overflow: hidden; background: linear-gradient(135deg, #1a1200, #120e00); }
+        .imagen-contenedor img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .tarjeta-auto:hover .imagen-contenedor img { transform: scale(1.08); }
+
+        .ficha-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(15,10,0,0.94), rgba(20,14,0,0.97));
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; padding: 20px; opacity: 0; transition: opacity 0.4s ease; backdrop-filter: blur(4px);
+        }
+        .tarjeta-auto:hover .ficha-overlay { opacity: 1; }
+
+        .ficha-titulo { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--premium-oro); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,215,0,0.3); padding-bottom: 10px; width: 100%; text-align: center; }
+        .ficha-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+        .ficha-item { background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.15); border-radius: 8px; padding: 8px 10px; text-align: center; }
+        .ficha-label { font-size: 0.65rem; color: var(--gris); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+        .ficha-valor { font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--premium-oro); }
+
+        .tarjeta-info { padding: 22px; }
+        .auto-nombre { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--blanco); margin-bottom: 6px; letter-spacing: 1px; }
+        .auto-desc { font-size: 0.88rem; color: var(--gris); line-height: 1.6; margin-bottom: 16px; }
+        .auto-precio-row { display: flex; justify-content: space-between; align-items: center; }
+        .auto-precio { font-family: 'Rajdhani', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--premium-oro); }
+        .auto-precio span { font-size: 0.8rem; color: var(--gris); font-family: 'Inter', sans-serif; font-weight: 400; }
+
+        .btn-agendar { background: transparent; border: 1px solid var(--premium-oro); color: var(--premium-oro); padding: 8px 18px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-agendar:hover { background: var(--premium-oro); color: var(--negro); }
+
+        .tag-tipo { position: absolute; top: 12px; left: 12px; background: linear-gradient(135deg, var(--premium-oro-oscuro), var(--premium-oro)); color: var(--negro); padding: 4px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; z-index: 3; }
+
+        footer { background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio)); color: var(--gris); padding: 40px 5%; text-align: center; border-top: 1px solid rgba(233,69,96,0.2); }
+        footer .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; text-align: left; }
+        footer h4 { color: var(--rojo); font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 12px; }
+        footer p { font-size: 0.9rem; line-height: 1.8; }
+        .footer-hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, var(--rojo), transparent); margin: 20px 0; }
+        .footer-copy { font-size: 0.82rem; color: #555; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            .hero-contenido h2 { font-size: 2.2rem; }
+            .grid-autos { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-contenedor">
+            <img src="img_.png" alt="Logo REVOCARS" class="logo-img">
+            <h1>REVOCARS</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index_.html">Inicio</a></li>
+                <li><a href="Electricos.html">Eléctricos</a></li>
+                <li><a href="Hibridos.html">Híbridos</a></li>
+                <li><a href="Sedanes.html">Autos</a></li>
+                <li><a href="SUV.html" class="activo">Camionetas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-categoria">
+        <div class="hero-grid"></div>
+        <div class="hero-contenido">
+            <div class="badge-categoria">🏆 Premium SUV</div>
+            <h2>Camionetas & SUV</h2>
+            <p>Potencia, espacio y tecnología premium. Para los que exigen lo mejor en cada aventura. Las SUV más robustas y equipadas, disponibles en REVOCARS.</p>
+        </div>
+    </section>
+
+    <section class="catalogo-seccion">
+        <h2 class="titulo-catalogo">Catálogo <span>Camionetas</span></h2>
+        <p class="hint-texto">Pasa el cursor sobre cada auto para ver su <span>ficha técnica</span></p>
+
+        <div class="grid-autos">
+
+            <!-- Toyota Highlander -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">7 Pasajeros</span>
+                    <img src="Fotos__3.jpg" alt="Toyota Highlander">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">3.5L V6</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">295 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Capacidad</span><span class="ficha-valor">7 pasaj.</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">7.0 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Tracción</span><span class="ficha-valor">AWD</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Remolque</span><span class="ficha-valor">2,268 kg</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Toyota Highlander</div>
+                    <div class="auto-desc">La SUV familiar de 7 plazas más confiable del mercado. Tracción total AWD, abundante tecnología de seguridad Toyota Safety Sense y lujo sin compromiso.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$780,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del Toyota Highlander! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Ford Explorer -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">Aventurero</span>
+                    <img src="Fotos__8.jpg" alt="Ford Explorer">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">2.3T EcoB</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">300 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Capacidad</span><span class="ficha-valor">7 pasaj.</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">6.8 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Tracción</span><span class="ficha-valor">4WD</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Remolque</span><span class="ficha-valor">2,400 kg</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Ford Explorer</div>
+                    <div class="auto-desc">El ícono de la aventura americana. Motor EcoBoost turbo, plataforma trasera para mejor manejo y el equipamiento Ford Co-Pilot 360 para total tranquilidad.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$820,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del Ford Explorer! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Chevrolet Tahoe -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">Full Size</span>
+                    <img src="Fotos__6.jpg" alt="Chevrolet Tahoe">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">5.3L V8</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">355 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Capacidad</span><span class="ficha-valor">8 pasaj.</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">6.6 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Tracción</span><span class="ficha-valor">4WD</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Remolque</span><span class="ficha-valor">3,900 kg</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Chevrolet Tahoe</div>
+                    <div class="auto-desc">La SUV de talla completa definitiva. Motor V8 5.3L, capacidad de remolque de casi 4 toneladas y espacio para toda la familia con el máximo lujo americano.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$1,100,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del Chevrolet Tahoe! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Jeep Grand Cherokee -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">Off-Road</span>
+                    <img src="Fotos__7.jpg" alt="Jeep Grand Cherokee">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">3.6L V6</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">293 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Capacidad</span><span class="ficha-valor">5/7 pas.</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">7.6 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Sistema 4x4</span><span class="ficha-valor">Quadra</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Desp. Agua</span><span class="ficha-valor">60 cm</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Jeep Grand Cherokee</div>
+                    <div class="auto-desc">La SUV todo-terreno premium. Sistema Quadra-Drive II con diferencial trasero de deslizamiento limitado, suspensión aérea adaptativa y lujo interior de primera.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$850,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del Jeep Grand Cherokee! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <article>
+                <h4>REVOCARS</h4>
+                <p>Tu concesionario premium de confianza. Las mejores SUV y camionetas del mercado.</p>
+            </article>
+            <article>
+                <h4>Contacto</h4>
+                <p>Email: info@revocars.com</p>
+                <p>Teléfono: +52 55 1234 5678</p>
+            </article>
+            <article>
+                <h4>Ubicación</h4>
+                <p>Av. Principal, 1234</p>
+                <p>Ciudad de México, CDMX</p>
+            </article>
+        </div>
+        <hr class="footer-hr">
+        <p class="footer-copy">&copy; 2026 REVOCARS - Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVOCARS - Sedanes y Compactos</title>
+    <style>
+        :root {
+            --negro: #0a0a0f;
+            --rojo: #e94560;
+            --azul-oscuro: #1a1a2e;
+            --azul-medio: #16213e;
+            --clasico-dorado: #f5c842;
+            --clasico-dorado-oscuro: #c9a82c;
+            --clasico-plateado: #c0c0d0;
+            --texto: #f4f6f9;
+            --gris: #a0a0b0;
+            --blanco: #ffffff;
+            --borde: rgba(245,200,66,0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--negro); color: var(--texto); overflow-x: hidden; }
+
+        header {
+            background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(233,69,96,0.3);
+        }
+        .logo-contenedor { display: flex; align-items: center; gap: 1.2rem; }
+        .logo-img { height: 55px; width: auto; object-fit: contain; background: rgba(255,255,255,0.08); padding: 0.4rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+        header h1 { font-family: 'Rajdhani', sans-serif; font-size: 2rem; font-weight: 700; color: var(--rojo); letter-spacing: 4px; }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav ul li a { color: var(--texto); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.3s; position: relative; }
+        nav ul li a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--clasico-dorado); transition: width 0.3s; }
+        nav ul li a:hover::after, nav ul li a.activo::after { width: 100%; }
+        nav ul li a:hover, nav ul li a.activo { color: var(--clasico-dorado); }
+
+        .hero-categoria {
+            position: relative; min-height: 380px; display: flex;
+            align-items: center; justify-content: center; text-align: center; overflow: hidden;
+            background: linear-gradient(135deg, #100e00 0%, #1a1500 50%, #0d0c00 100%);
+        }
+        .hero-categoria::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 50%, rgba(245,200,66,0.12) 0%, transparent 70%);
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(245,200,66,0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(245,200,66,0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .hero-contenido { position: relative; z-index: 2; padding: 60px 20px; }
+        .badge-categoria {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--clasico-dorado-oscuro), var(--clasico-dorado));
+            color: var(--negro); padding: 6px 20px; border-radius: 50px;
+            font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 20px;
+        }
+        .hero-contenido h2 { font-family: 'Rajdhani', sans-serif; font-size: 3.5rem; font-weight: 700; color: var(--blanco); letter-spacing: 2px; margin-bottom: 15px; text-shadow: 0 0 40px rgba(245,200,66,0.3); }
+        .hero-contenido p { font-size: 1.1rem; color: var(--gris); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+        .catalogo-seccion { padding: 80px 5%; background: linear-gradient(180deg, #080812 0%, #0a0a14 100%); }
+        .titulo-catalogo { font-family: 'Rajdhani', sans-serif; font-size: 2.2rem; text-align: center; margin-bottom: 60px; color: var(--blanco); letter-spacing: 2px; }
+        .titulo-catalogo span { color: var(--clasico-dorado); }
+        .hint-texto { text-align: center; color: var(--gris); font-size: 0.9rem; margin-bottom: 40px; font-style: italic; }
+        .hint-texto span { color: var(--clasico-dorado); }
+
+        .grid-autos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+
+        .tarjeta-auto {
+            background: rgba(255,255,255,0.04); border: 1px solid var(--borde);
+            border-radius: 16px; overflow: hidden; position: relative;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); cursor: pointer;
+        }
+        .tarjeta-auto:hover { transform: translateY(-10px); border-color: var(--clasico-dorado); box-shadow: 0 20px 60px rgba(245,200,66,0.15); }
+
+        .imagen-contenedor { position: relative; height: 220px; overflow: hidden; background: linear-gradient(135deg, #1a1500, #120f00); }
+        .imagen-contenedor img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .tarjeta-auto:hover .imagen-contenedor img { transform: scale(1.08); }
+
+        .ficha-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(15,10,0,0.93), rgba(20,15,0,0.96));
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; padding: 20px; opacity: 0; transition: opacity 0.4s ease; backdrop-filter: blur(4px);
+        }
+        .tarjeta-auto:hover .ficha-overlay { opacity: 1; }
+
+        .ficha-titulo { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--clasico-dorado); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; border-bottom: 1px solid rgba(245,200,66,0.3); padding-bottom: 10px; width: 100%; text-align: center; }
+        .ficha-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+        .ficha-item { background: rgba(245,200,66,0.08); border: 1px solid rgba(245,200,66,0.15); border-radius: 8px; padding: 8px 10px; text-align: center; }
+        .ficha-label { font-size: 0.65rem; color: var(--gris); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+        .ficha-valor { font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--clasico-dorado); }
+
+        .tarjeta-info { padding: 22px; }
+        .auto-nombre { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--blanco); margin-bottom: 6px; letter-spacing: 1px; }
+        .auto-desc { font-size: 0.88rem; color: var(--gris); line-height: 1.6; margin-bottom: 16px; }
+        .auto-precio-row { display: flex; justify-content: space-between; align-items: center; }
+        .auto-precio { font-family: 'Rajdhani', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--clasico-dorado); }
+        .auto-precio span { font-size: 0.8rem; color: var(--gris); font-family: 'Inter', sans-serif; font-weight: 400; }
+
+        .btn-agendar { background: transparent; border: 1px solid var(--clasico-dorado); color: var(--clasico-dorado); padding: 8px 18px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-agendar:hover { background: var(--clasico-dorado); color: var(--negro); }
+
+        .tag-tipo { position: absolute; top: 12px; left: 12px; background: linear-gradient(135deg, var(--clasico-dorado-oscuro), var(--clasico-dorado)); color: var(--negro); padding: 4px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; z-index: 3; }
+
+        footer { background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio)); color: var(--gris); padding: 40px 5%; text-align: center; border-top: 1px solid rgba(233,69,96,0.2); }
+        footer .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; text-align: left; }
+        footer h4 { color: var(--rojo); font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 12px; }
+        footer p { font-size: 0.9rem; line-height: 1.8; }
+        .footer-hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, var(--rojo), transparent); margin: 20px 0; }
+        .footer-copy { font-size: 0.82rem; color: #555; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            .hero-contenido h2 { font-size: 2.2rem; }
+            .grid-autos { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-contenedor">
+            <img src="img_.png" alt="Logo REVOCARS" class="logo-img">
+            <h1>REVOCARS</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index_.html">Inicio</a></li>
+                <li><a href="Electricos.html">Eléctricos</a></li>
+                <li><a href="Hibridos.html">Híbridos</a></li>
+                <li><a href="Sedanes.html" class="activo">Autos</a></li>
+                <li><a href="SUV.html">Camionetas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-categoria">
+        <div class="hero-grid"></div>
+        <div class="hero-contenido">
+            <div class="badge-categoria">🏆 Clásico & Confort</div>
+            <h2>Sedanes y Compactos</h2>
+            <p>Diseño elegante, confort superior y rendimiento comprobado. Los modelos más queridos del mundo, disponibles en REVOCARS con las mejores condiciones.</p>
+        </div>
+    </section>
+
+    <section class="catalogo-seccion">
+        <h2 class="titulo-catalogo">Catálogo <span>Sedanes</span></h2>
+        <p class="hint-texto">Pasa el cursor sobre cada auto para ver su <span>ficha técnica</span></p>
+
+        <div class="grid-autos">
+
+            <!-- Nissan Versa -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">Entry Level</span>
+                    <img src="Fotos__4.jpg" alt="Nissan Versa">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">1.6L 4cil</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">122 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Rendimiento</span><span class="ficha-valor">16 km/L</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">10.4 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Transmisión</span><span class="ficha-valor">CVT</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Maletero</span><span class="ficha-valor">428 L</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Nissan Versa</div>
+                    <div class="auto-desc">El sedán compacto más popular de México. Bajo costo de mantenimiento, espacioso y con conectividad Apple CarPlay y Android Auto.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$285,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del Nissan Versa! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Honda Civic -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">Más Vendido</span>
+                    <img src="Fotos__1.jpg" alt="Honda Civic">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">1.5T 4cil</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">182 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Rendimiento</span><span class="ficha-valor">14 km/L</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">8.2 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Transmisión</span><span class="ficha-valor">CVT</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Pantalla</span><span class="ficha-valor">9"</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Honda Civic</div>
+                    <div class="auto-desc">Icono mundial del segmento compacto. Diseño deportivo, motor turbo eficiente y tecnología Honda Sensing de asistencia al conductor incluida.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$410,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del Honda Civic! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Toyota Corolla -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">Confiabilidad</span>
+                    <img src="Fotos__2.jpg" alt="Toyota Corolla">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">2.0L 4cil</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">169 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Rendimiento</span><span class="ficha-valor">13 km/L</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">8.8 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Transmisión</span><span class="ficha-valor">CVT</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Garantía</span><span class="ficha-valor">3 años</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Toyota Corolla</div>
+                    <div class="auto-desc">El auto más vendido de la historia. Confiabilidad legendaria Toyota, bajo costo de mantenimiento y valor de reventa superior al promedio.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$370,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del Toyota Corolla! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Volkswagen Jetta -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">Premium</span>
+                    <img src="Fotos__9.jpg" alt="Volkswagen Jetta">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">1.4T 4cil</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">150 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Rendimiento</span><span class="ficha-valor">15 km/L</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">9.1 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Transmisión</span><span class="ficha-valor">8AT</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Maletero</span><span class="ficha-valor">510 L</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Volkswagen Jetta</div>
+                    <div class="auto-desc">Ingeniería alemana con carácter premium. Maletero más grande de su categoría, interior refinado y la suavidad de la plataforma MQB.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$380,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del VW Jetta! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <article>
+                <h4>REVOCARS</h4>
+                <p>Tu concesionario premium de confianza. Los mejores sedanes y compactos al mejor precio.</p>
+            </article>
+            <article>
+                <h4>Contacto</h4>
+                <p>Email: info@revocars.com</p>
+                <p>Teléfono: +52 922-145-2517</p>
+            </article>
+            <article>
+                <h4>Ubicación</h4>
+                <p>Av. Principal, 14</p>
+                <p>Minatitlan, Veracruz</p>
+            </article>
+        </div>
+        <hr class="footer-hr">
+        <p class="footer-copy">&copy; 2026 REVOCARS - Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

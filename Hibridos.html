@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVOCARS - Autos Híbridos</title>
+    <style>
+        :root {
+            --negro: #0a0a0f;
+            --rojo: #e94560;
+            --azul-oscuro: #1a1a2e;
+            --azul-medio: #16213e;
+            --hibrido-azul: #4fc3f7;
+            --hibrido-azul-oscuro: #0288d1;
+            --hibrido-verde: #81c784;
+            --texto: #f4f6f9;
+            --gris: #a0a0b0;
+            --blanco: #ffffff;
+            --borde: rgba(79,195,247,0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--negro); color: var(--texto); overflow-x: hidden; }
+
+        header {
+            background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(233,69,96,0.3);
+        }
+        .logo-contenedor { display: flex; align-items: center; gap: 1.2rem; }
+        .logo-img { height: 55px; width: auto; object-fit: contain; background: rgba(255,255,255,0.08); padding: 0.4rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+        header h1 { font-family: 'Rajdhani', sans-serif; font-size: 2rem; font-weight: 700; color: var(--rojo); letter-spacing: 4px; }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav ul li a { color: var(--texto); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.3s; position: relative; }
+        nav ul li a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--hibrido-azul); transition: width 0.3s; }
+        nav ul li a:hover::after, nav ul li a.activo::after { width: 100%; }
+        nav ul li a:hover, nav ul li a.activo { color: var(--hibrido-azul); }
+
+        .hero-categoria {
+            position: relative; min-height: 380px; display: flex;
+            align-items: center; justify-content: center; text-align: center; overflow: hidden;
+            background: linear-gradient(135deg, #000d1a 0%, #001020 50%, #000815 100%);
+        }
+        .hero-categoria::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(79,195,247,0.12) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 50%, rgba(129,199,132,0.12) 0%, transparent 60%);
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(79,195,247,0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(79,195,247,0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .hero-contenido { position: relative; z-index: 2; padding: 60px 20px; }
+        .badge-categoria {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--hibrido-azul-oscuro), var(--hibrido-azul));
+            color: var(--negro); padding: 6px 20px; border-radius: 50px;
+            font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 20px;
+        }
+        .hero-contenido h2 {
+            font-family: 'Rajdhani', sans-serif; font-size: 3.5rem; font-weight: 700;
+            color: var(--blanco); letter-spacing: 2px; margin-bottom: 15px;
+            text-shadow: 0 0 40px rgba(79,195,247,0.3);
+        }
+        .hero-contenido p { font-size: 1.1rem; color: var(--gris); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+        .catalogo-seccion { padding: 80px 5%; background: linear-gradient(180deg, #080812 0%, #0a0a14 100%); }
+        .titulo-catalogo { font-family: 'Rajdhani', sans-serif; font-size: 2.2rem; text-align: center; margin-bottom: 60px; color: var(--blanco); letter-spacing: 2px; }
+        .titulo-catalogo span { color: var(--hibrido-azul); }
+        .hint-texto { text-align: center; color: var(--gris); font-size: 0.9rem; margin-bottom: 40px; font-style: italic; }
+        .hint-texto span { color: var(--hibrido-azul); }
+
+        .grid-autos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+
+        .tarjeta-auto {
+            background: rgba(255,255,255,0.04); border: 1px solid var(--borde);
+            border-radius: 16px; overflow: hidden; position: relative;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); cursor: pointer;
+        }
+        .tarjeta-auto:hover { transform: translateY(-10px); border-color: var(--hibrido-azul); box-shadow: 0 20px 60px rgba(79,195,247,0.2); }
+
+        .imagen-contenedor { position: relative; height: 220px; overflow: hidden; background: linear-gradient(135deg, #0a1520, #0d1a10); }
+        .imagen-contenedor img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .tarjeta-auto:hover .imagen-contenedor img { transform: scale(1.08); }
+
+        .ficha-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(0,8,20,0.93), rgba(0,15,25,0.96));
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; padding: 20px; opacity: 0; transition: opacity 0.4s ease; backdrop-filter: blur(4px);
+        }
+        .tarjeta-auto:hover .ficha-overlay { opacity: 1; }
+
+        .ficha-titulo { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--hibrido-azul); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; border-bottom: 1px solid rgba(79,195,247,0.3); padding-bottom: 10px; width: 100%; text-align: center; }
+        .ficha-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+        .ficha-item { background: rgba(79,195,247,0.08); border: 1px solid rgba(79,195,247,0.15); border-radius: 8px; padding: 8px 10px; text-align: center; }
+        .ficha-label { font-size: 0.65rem; color: var(--gris); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+        .ficha-valor { font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--hibrido-azul); }
+
+        .tarjeta-info { padding: 22px; }
+        .auto-nombre { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--blanco); margin-bottom: 6px; letter-spacing: 1px; }
+        .auto-desc { font-size: 0.88rem; color: var(--gris); line-height: 1.6; margin-bottom: 16px; }
+        .auto-precio-row { display: flex; justify-content: space-between; align-items: center; }
+        .auto-precio { font-family: 'Rajdhani', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--hibrido-azul); }
+        .auto-precio span { font-size: 0.8rem; color: var(--gris); font-family: 'Inter', sans-serif; font-weight: 400; }
+
+        .btn-agendar { background: transparent; border: 1px solid var(--hibrido-azul); color: var(--hibrido-azul); padding: 8px 18px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-agendar:hover { background: var(--hibrido-azul); color: var(--negro); }
+
+        .tag-tipo { position: absolute; top: 12px; left: 12px; background: linear-gradient(135deg, var(--hibrido-azul-oscuro), var(--hibrido-azul)); color: var(--negro); padding: 4px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; z-index: 3; }
+
+        footer { background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio)); color: var(--gris); padding: 40px 5%; text-align: center; border-top: 1px solid rgba(233,69,96,0.2); }
+        footer .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; text-align: left; }
+        footer h4 { color: var(--rojo); font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 12px; }
+        footer p { font-size: 0.9rem; line-height: 1.8; }
+        .footer-hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, var(--rojo), transparent); margin: 20px 0; }
+        .footer-copy { font-size: 0.82rem; color: #555; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            .hero-contenido h2 { font-size: 2.2rem; }
+            .grid-autos { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-contenedor">
+            <img src="img_.png" alt="Logo REVOCARS" class="logo-img">
+            <h1>REVOCARS</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index_.html">Inicio</a></li>
+                <li><a href="Electricos.html">Eléctricos</a></li>
+                <li><a href="Hibridos.html" class="activo">Híbridos</a></li>
+                <li><a href="Sedanes.html">Autos</a></li>
+                <li><a href="SUV.html">Camionetas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-categoria">
+        <div class="hero-grid"></div>
+        <div class="hero-contenido">
+            <div class="badge-categoria">⚡🔥 Balance Perfecto</div>
+            <h2>Autos Híbridos</h2>
+            <p>Lo mejor de dos mundos: la eficiencia eléctrica y la potencia del combustible. Maneja más, gasta menos y cuida el planeta sin sacrificar rendimiento.</p>
+        </div>
+    </section>
+
+    <section class="catalogo-seccion">
+        <h2 class="titulo-catalogo">Catálogo <span>Híbrido</span></h2>
+        <p class="hint-texto">Pasa el cursor sobre cada auto para ver su <span>ficha técnica</span></p>
+
+        <div class="grid-autos">
+
+            <!-- Toyota Camry Hybrid -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">Híbrido</span>
+                    <img src="Fotos__1.jpg" alt="Toyota Camry Hybrid">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">2.5L + EV</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">219 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Rendimiento</span><span class="ficha-valor">18 km/L</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">7.0 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Tracción</span><span class="ficha-valor">FWD</span></div>
+                            <div class="ficha-item"><span class="ficha-label">CO2</span><span class="ficha-valor">-40%</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Toyota Camry Hybrid</div>
+                    <div class="auto-desc">El sedán híbrido de referencia. Confiabilidad Toyota con la eficiencia de un motor eléctrico integrado. Perfecto para la ciudad y carretera.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$510,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del Toyota Camry Hybrid! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Honda CR-V Hybrid -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">Híbrido SUV</span>
+                    <img src="Fotos__3.jpg" alt="Honda CR-V Hybrid">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">2.0L + EV</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">204 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Rendimiento</span><span class="ficha-valor">15 km/L</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">7.8 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Tracción</span><span class="ficha-valor">AWD</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Maletero</span><span class="ficha-valor">589 L</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Honda CR-V Hybrid</div>
+                    <div class="auto-desc">La SUV híbrida familiar ideal. Amplio espacio, tracción inteligente y el sistema híbrido de dos motores más avanzado de Honda.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$580,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del Honda CR-V Hybrid! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Toyota RAV4 Hybrid -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">Más Popular</span>
+                    <img src="Fotos__6.jpg" alt="Toyota RAV4 Hybrid">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">2.5L + EV</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">222 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Rendimiento</span><span class="ficha-valor">16 km/L</span></div>
+                            <div class="ficha-item"><span class="ficha-label">0-100 km/h</span><span class="ficha-valor">7.4 seg</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Tracción</span><span class="ficha-valor">E-AWD</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Capacidad</span><span class="ficha-valor">5 pasaj.</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Toyota RAV4 Hybrid</div>
+                    <div class="auto-desc">La SUV híbrida más vendida del mundo. Tracción electrónica en las 4 ruedas sin necesidad de diferencial mecánico.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$620,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del RAV4 Hybrid! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Ford Escape PHEV -->
+            <article class="tarjeta-auto">
+                <div class="imagen-contenedor">
+                    <span class="tag-tipo">PHEV</span>
+                    <img src="Fotos__8.jpg" alt="Ford Escape PHEV">
+                    <div class="ficha-overlay">
+                        <div class="ficha-titulo">Ficha Técnica</div>
+                        <div class="ficha-grid">
+                            <div class="ficha-item"><span class="ficha-label">Motor</span><span class="ficha-valor">2.5L PHEV</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Potencia</span><span class="ficha-valor">200 HP</span></div>
+                            <div class="ficha-item"><span class="ficha-label">EV Autónomo</span><span class="ficha-valor">56 km</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Batería</span><span class="ficha-valor">14.4 kWh</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Carga AC</span><span class="ficha-valor">7.2 kW</span></div>
+                            <div class="ficha-item"><span class="ficha-label">Rendim.</span><span class="ficha-valor">20 km/L</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="auto-nombre">Ford Escape PHEV</div>
+                    <div class="auto-desc">El híbrido enchufable que cambia las reglas. Hasta 56 km solo en modo eléctrico. Recárgalo en casa y olvídate de la gasolinera en ciudad.</div>
+                    <div class="auto-precio-row">
+                        <div class="auto-precio">$550,000 <span>MXN</span></div>
+                        <button class="btn-agendar" onclick="alert('¡Agendemos tu prueba del Ford Escape PHEV! Llama al +52 55 1234 5678')">Agendar</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <article>
+                <h4>REVOCARS</h4>
+                <p>Tu concesionario premium de confianza. Especialistas en movilidad híbrida y sustentable.</p>
+            </article>
+            <article>
+                <h4>Contacto</h4>
+                <p>Email: info@revocars.com</p>
+                <p>Teléfono: +52 55 1234 5678</p>
+            </article>
+            <article>
+                <h4>Ubicación</h4>
+                <p>Av. Principal, 1234</p>
+                <p>Ciudad de México, CDMX</p>
+            </article>
+        </div>
+        <hr class="footer-hr">
+        <p class="footer-copy">&copy; 2026 REVOCARS - Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

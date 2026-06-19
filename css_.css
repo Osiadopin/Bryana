@@ -1,0 +1,595 @@
+/* ========================================
+   RESET Y CONFIGURACIÓN BASE
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primario: #1a1a2e;
+    --color-secundario: #16213e;
+    --color-acento: #e94560;
+    --color-acento-claro: #ff6b7a;
+    --color-texto: #f4f6f9;
+    --color-fondo: #0f3460;
+    --color-gris-claro: #d0d0d0;
+    --color-blanco: #ffffff;
+    --sombra-baja: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --sombra-media: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --sombra-alta: 0 12px 24px rgba(0, 0, 0, 0.3);
+    --transicion: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: var(--color-primario);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ========================================
+   ENCABEZADO Y NAVEGACIÓN
+   ======================================== */
+header {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    color: var(--color-texto);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--sombra-media);
+}
+
+.logo-contenedor {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: var(--transicion);
+}
+
+.logo-img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: var(--transicion);
+}
+
+.logo-img:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+header h1 {
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--color-acento);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* NAVEGACIÓN */
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+nav ul li a {
+    color: var(--color-texto);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative;
+    transition: var(--transicion);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-acento);
+    transition: var(--transicion);
+}
+
+nav ul li a:hover::after,
+nav ul li a.activo::after {
+    width: 100%;
+}
+
+nav ul li a:hover,
+nav ul li a.activo {
+    color: var(--color-acento);
+}
+
+/* ========================================
+   BANNER PRINCIPAL
+   ======================================== */
+.banner {
+    background: linear-gradient(
+        135deg,
+        rgba(26, 26, 46, 0.85) 0%,
+        rgba(15, 52, 96, 0.85) 100%
+    ), url('Fotos__3.jpg') no-repeat center center/cover;
+    color: var(--color-texto);
+    text-align: center;
+    padding: 100px 20px;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(233, 69, 96, 0.1), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.banner-contenido {
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.banner h2 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.banner .eslogan {
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--color-acento-claro);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.banner .subtitulo {
+    font-size: 1.3rem;
+    color: var(--color-gris-claro);
+    margin-bottom: 30px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* BOTÓN CTA */
+.cta-btn {
+    background: linear-gradient(135deg, var(--color-acento) 0%, var(--color-acento-claro) 100%);
+    color: var(--color-blanco);
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transicion);
+    box-shadow: 0 6px 20px rgba(233, 69, 96, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(233, 69, 96, 0.6);
+}
+
+.cta-btn:active {
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   MAIN Y CONTENIDO
+   ======================================== */
+main {
+    background-color: #f4f6f9;
+}
+
+/* TÍTULO DE SECCIÓN */
+.titulo-seccion {
+    font-size: 2.5rem;
+    color: var(--color-primario);
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* SECCIÓN: VALORES EMPRESA (MISIÓN Y VISIÓN) */
+.valores-empresa {
+    padding: 60px 5%;
+    background: linear-gradient(135deg, #f4f6f9 0%, #e8ecf1 100%);
+}
+
+.valores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.mision, .vision {
+    background: var(--color-blanco);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--sombra-baja);
+    border-left: 5px solid var(--color-acento);
+    transition: var(--transicion);
+}
+
+.mision:hover, .vision:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--sombra-alta);
+}
+
+.icono-mision, .icono-vision {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.mision h3, .vision h3 {
+    color: var(--color-acento);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.mision p, .vision p {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* DIVISOR */
+.divisor {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-acento), transparent);
+    margin: 40px 5%;
+}
+
+/* SECCIÓN: TARJETAS DE CATEGORÍAS */
+.seccion-tarjetas {
+    text-align: center;
+    padding: 60px 5%;
+}
+
+.instruccion-js {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+/* GRID DE TARJETAS */
+.contenedor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* DISEÑO DE LAS TARJETAS */
+.tarjeta-auto {
+    background-color: var(--color-blanco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--sombra-baja);
+    transition: var(--transicion);
+    cursor: pointer;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.tarjeta-auto:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: var(--sombra-alta);
+    border-color: var(--color-acento);
+}
+
+.tarjeta-imagen {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.tarjeta-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transicion);
+}
+
+.tarjeta-auto:hover .tarjeta-imagen img {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* ETIQUETAS EN TARJETAS */
+.etiqueta-nueva, .etiqueta-destacada, .etiqueta-clasica, .etiqueta-premium {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.etiqueta-nueva {
+    background-color: #28a745;
+    color: white;
+}
+
+.etiqueta-destacada {
+    background-color: var(--color-acento);
+    color: white;
+}
+
+.etiqueta-clasica {
+    background-color: #6c757d;
+    color: white;
+}
+
+.etiqueta-premium {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.tarjeta-contenido {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tarjeta-auto h3 {
+    color: var(--color-primario);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.tarjeta-auto p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+footer {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    color: var(--color-gris-claro);
+    padding: 50px 5%;
+    margin-top: 60px;
+}
+
+.footer-contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-seccion {
+    transition: var(--transicion);
+}
+
+.footer-seccion:hover {
+    transform: translateY(-5px);
+}
+
+.footer-seccion h4 {
+    color: var(--color-acento);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-seccion p {
+    color: var(--color-gris-claro);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    line-height: 1.8;
+}
+
+.footer-divisor {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-acento), transparent);
+    margin: 30px 0;
+}
+
+.footer-copyright {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1rem 3%;
+    }
+
+    .logo-contenedor {
+        gap: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    nav ul {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+    }
+
+    .banner {
+        padding: 60px 20px;
+        min-height: auto;
+    }
+
+    .banner h2 {
+        font-size: 2rem;
+    }
+
+    .banner .eslogan {
+        font-size: 1.2rem;
+    }
+
+    .banner .subtitulo {
+        font-size: 1rem;
+    }
+
+    .titulo-seccion {
+        font-size: 2rem;
+    }
+
+    .valores-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .contenedor-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .tarjeta-auto:hover {
+        transform: translateY(-8px) scale(1.01);
+    }
+
+    .footer-contenedor {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 0.8rem 2%;
+    }
+
+    header h1 {
+        font-size: 1.2rem;
+    }
+
+    nav ul {
+        gap: 1rem;
+    }
+
+    nav ul li a {
+        font-size: 0.8rem;
+    }
+
+    .banner h2 {
+        font-size: 1.5rem;
+    }
+
+    .banner .eslogan {
+        font-size: 1rem;
+    }
+
+    .titulo-seccion {
+        font-size: 1.5rem;
+    }
+
+    .mision, .vision {
+        padding: 25px;
+    }
+
+    .contenedor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-btn {
+        padding: 12px 30px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ========================================
+   ANIMACIONES Y EFECTOS ESPECIALES
+   ======================================== */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Efecto de carga */
+.tarjeta-auto {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.tarjeta-auto:nth-child(1) { animation-delay: 0.1s; }
+.tarjeta-auto:nth-child(2) { animation-delay: 0.2s; }
+.tarjeta-auto:nth-child(3) { animation-delay: 0.3s; }
+.tarjeta-auto:nth-child(4) { animation-delay: 0.4s; }
